@@ -107,7 +107,7 @@ export const GALLERY_IMAGES = [
   photo26,
 ]
 
-/** 같은 3200px 해상도의 AVIF를 우선 사용하고 WebP는 호환용으로 유지합니다. */
+/** 같은 2560px 해상도의 AVIF를 우선 사용하고 WebP는 호환용으로 유지합니다. */
 export const GALLERY_AVIF_IMAGES = [
   avif0,
   avif1,
@@ -137,7 +137,7 @@ export const GALLERY_AVIF_IMAGES = [
   avif26,
 ]
 
-/** 목록에는 별도의 768px 썸네일을 사용하고, 선택하면 3200px 사진을 엽니다. */
+/** 목록에는 별도의 768px 썸네일을 사용하고, 선택하면 2560px 사진을 엽니다. */
 export const GALLERY_THUMBNAILS = [
   thumb0,
   thumb1,
@@ -169,32 +169,32 @@ export const GALLERY_THUMBNAILS = [
 
 /** 휴대폰과 태블릿 모두 같은 고화질 사진과 비율을 사용합니다. */
 export const GALLERY_IMAGE_SIZES = [
-  { width: 2133, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 3200, height: 2133 },
-  { width: 2134, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2134, height: 3200 },
-  { width: 2133, height: 3200 },
-  { width: 2133, height: 3200 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 2560, height: 1707 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
+  { width: 1707, height: 2560 },
 ]
 
 /** 사용자가 지정한 _24 사진을 메인과 갤러리에서 공유합니다. */
