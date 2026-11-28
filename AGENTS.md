@@ -22,6 +22,9 @@ A modern, responsive mobile wedding invitation template built with **React 19**,
 The project follows a component-based architecture where sections of the invitation are modularized.
 
 - `src/const.ts`: **Primary configuration file**. Contains all wedding-specific data (names, dates, location, accounts).
+- `src/firebase/`: Firebase Web SDK initialization.
+- `src/services/`: Firestore-backed guestbook and attendance data access.
+- `src/pages/AdminPage.tsx`: Firebase Authentication guestbook administration page.
 - `src/App.tsx`: Main orchestrator of the sections.
 - `src/component/`: Contains all UI components. Each component typically has its own `.tsx` and `.scss` file.
   - `modal/`: Custom modal management system with focus trap.
@@ -43,8 +46,9 @@ The project follows a component-based architecture where sections of the invitat
 The project uses the following environment variables (defined in `.env`):
 - `VITE_NAVER_MAP_CLIENT_ID`: Client ID for Naver Maps.
 - `VITE_KAKAO_SDK_JS_KEY`: JavaScript key for Kakao SDK.
-- `VITE_SERVER_URL`: URL for the guestbook/attendance backend.
-- `VITE_STATIC_ONLY`: Set to `true` to disable backend-dependent features (Guestbook, Attendance).
+- `VITE_FIREBASE_*`: Public Firebase Web App configuration values.
+- `VITE_GUESTBOOK_MODE`: `live` for Firestore or `archive` for the static JSON archive.
+- `VITE_STATIC_ONLY`: Set to `true` to disable attendance while retaining the guestbook archive.
 
 ---
 
