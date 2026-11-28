@@ -1,161 +1,133 @@
-# 모바일 청첩장 템플릿 | Wedding Invitation Template
+# 이재훈 ❤️ 홍혜선 모바일 청첩장
 
-## 원본 버전 | Original Version
+2027년 1월 16일 토요일 오후 3시 40분,
+카리스호텔 15층 벨라지오 가든홀에서 진행하는 결혼식의 청첩장입니다.
 
-남주호 ❤️ 정지원 청첩장입니다.
+- 청첩장: https://jaihoon33.github.io/wedding-invitation/
+- 관리자: https://jaihoon33.github.io/wedding-invitation/admin/
+- 저장소: https://github.com/jaihoon33/wedding-invitation
 
-https://juhonamnam.github.io/wedding-invitation
-
-실제 저희 결혼식을 위해 직접 디자인한 청첩장이며, 결혼식이 끝난 현재 전화번호, 계좌번호 등의 개인정보를 제외한 상태입니다. 사진 또한 현재 AI 생성 사진으로 대체되었으나, 당시에는 저희의 실제 웨딩 사진이 사용되었습니다.
-
-## 개요
-
-React로 제작된 모던한 모바일 청첩장 웹사이트 템플릿입니다. 깔끔한 디자인을 특징으로 하며, 손쉽게 커스터마이징하여 자신만의 청첩장으로 만들 수 있습니다.
+[juhonamnam/wedding-invitation](https://github.com/juhonamnam/wedding-invitation)
+템플릿을 바탕으로 제작했습니다.
+원본의 Go API·SQLite 의존 부분은 Firebase로 교체했습니다.
 
 ## 주요 기능
 
-- 📱 반응형 디자인 - 모바일과 데스크톱 모두 지원
-- ✨ 깔끔하고 모던한 UI
-- 🚀 GitHub Pages 간편 배포
-- 다양한 기능 지원
-  - 🎞️ 이미지 갤러리
-  - 🗺️ 웨딩홀 위치 지도 표시
-  - 💌 방명록
-  - 💬 카카오톡 공유
-  - 🎯 참석 의사 전달
+- 모바일·데스크톱 반응형 청첩장
+- 실제 결혼사진 갤러리
+- 네이버 지도 및 내비게이션 연결
+- 전화·문자 연결, 주소·계좌번호 복사
+- 카카오톡 공유
+- 실시간 방명록과 게시 전 안내
+- 참석 의사 제출
+- 관리자 방명록 조회·숨김·삭제
+- 관리자 참석 의사 조회·CSV 내보내기
+- 공개 방명록 JSON 내보내기
+- 배경 음악 재생·일시정지
+- 예식 이후 정적 방명록 보관
 
-## 사전 요구사항
+## 기술 구성
 
-- Node.js (버전은 `.nvmrc` 파일에 명시)
+React 19 / Vite 7 / TypeScript / SCSS
+Firebase Authentication / Cloud Firestore
+GitHub Pages / GitHub Actions
 
-## 시작하기
+별도의 상시 실행 서버와 Firebase Hosting은 사용하지 않습니다.
 
-1. 저장소 복제:
+## 윈도우 로컬 실행
 
-```bash
-git clone https://github.com/juhonamnam/wedding-invitation.git
+Git과 Node.js 22를 설치하고 저장소를 내려받습니다.
+
+```powershell
+git clone https://github.com/jaihoon33/wedding-invitation.git
 cd wedding-invitation
+npm ci
+if (-not (Test-Path -LiteralPath .env)) {
+    Copy-Item -LiteralPath .env.example -Destination .env
+}
 ```
 
-2. 의존성 설치:
+`.env`에 연결 정보를 입력한 뒤 실행합니다.
+기존 `.env`가 있다면 덮어쓰지 않습니다.
 
-```bash
-npm install
-```
-
-3. 환경변수 설정:
-
-환경변수 샘플은 `.env.example` 파일에 저장되어 있습니다. 이 파일을 복사하여 `.env` 파일을 생성하고 각 환경변수를 수정합니다.
-
-```bash
-cp .env.example .env
-```
-
-- `VITE_NAVER_MAP_CLIENT_ID`
-  - 웨딩홀 위치를 표시하기 위한 네이버 지도 ID 발급
-  - Naver Cloud Platform에서 발급 가능 (Dynamic Map API)
-- `VITE_KAKAO_SDK_JS_KEY`
-  - 카카오톡 공유하기 기능을 위한 KAKAO SDK API 키
-  - Kakao Developers에서 발급 가능 (JavaScript Key)
-- `VITE_SERVER_URL`
-  - 방명록과 참석 의사 전달 등을 위한 서버의 URL
-  - 서버 소스코드: https://github.com/juhonamnam/wedding-invitation-server
-  - 설정하지 않을 경우 소스코드상에 고정된 방명록만 보여줍니다.
-    - 결혼식 끝난 이후 archive 용으로 사용 가능합니다. 지금까지 올라왔던 모든 방명록을 `offlineGuestBook.json`에 소스코드로 저장하여 read only로 보관해보세요.
-- `VITE_STATIC_ONLY`
-  - 방명록과 참석 의사 전달 기능은 별도의 서버를 호스팅해야 합니다.
-  - 이 기능을 사용하지 않고 정적 웹사이트로만 운영하려면 이 환경변수를 `true`로 설정합니다.
-
-4. 개발 서버 실행:
-
-```bash
+```powershell
 npm run dev
 ```
 
-## 커스터마이징
+`.env`는 Git에서 제외되어 있으므로 clone으로 전달되지 않습니다.
+운영 사이트의 GitHub Actions 설정과 로컬 `.env`는 별개입니다.
 
-1. `src/const.ts` 파일에서 웨딩 정보 수정:
-   - 신랑 신부 이름
-   - 결혼식 날짜
-   - 예식장 위치
-   - 연락처 및 축의금 계좌 정보
+## 검사와 빌드
 
-2. 이미지 교체
-   - `src/images`: 표지 이미지 및 갤러리 이미지
-   - `public/preview_image.png`: SNS 공유용 미리보기 이미지
-   - 이미지 사이즈가 너무 크면 로딩 속도에 영향을 줄 수 있으므로, 적절한 크기로 리사이징 권장.
-     - 웨딩 촬영 스튜디오에서 제공하는 원본 사진은 고해상도이므로, 가로 세로 1000px 내외로 리사이징하는 것을 권장합니다.
-
-3. 글귀 수정
-   - `src/component/location`: 예식장 위치 관련 글귀 수정
-   - `src/component/information`: 식사 안내 글귀 수정
-   - 그 외 컴포넌트 디렉토리에서 관련 글귀 수정 가능
-
-4. 스타일 수정:
-   - SASS를 사용한 스타일링
-   - Root의 `font-size`가 window size에 따라 변경되므로, rem 단위를 사용하여 반응형 디자인 구현. 가능하면 px와 같은 절대 단위 사용 지양.
-
-## 배포하기
-
-### GitHub Pages 배포 방법
-
-1. 이 저장소를 본인의 GitHub 계정으로 Fork
-
-2. `package.json`의 `homepage` 필드를 본인의 GitHub Pages URL로 수정
-
-3. Fork된 저장소에서 GitHub Pages 배포 관련 설정
-   - Settings > Actions > General에서 "Workflow permissions"를 "Read and write permissions"로 설정
-   - Settings > Pages에서 "Build and deployment" 소스를 "GitHub Actions"로 설정
-
-4. Fork된 저장소의 Settings > Secrets and variables > Actions에서 환경변수 추가 (각 환경변수에 대한 설명은 위 환경변수 설정 참고)
-   - Secrets:
-     - `VITE_NAVER_MAP_CLIENT_ID`
-     - `VITE_KAKAO_SDK_JS_KEY`
-   - Variables:
-     - `VITE_SERVER_URL`
-     - `VITE_STATIC_ONLY`
-
-### 다른 호스팅 플랫폼
-
-이 프로젝트는 정적 웹사이트이므로 정적 파일을 제공하는 모든 플랫폼에서 호스팅할 수 있습니다.
-
-1. `package.json`의 `homepage` 필드를 본인의 호스팅 플랫폼 URL로 수정
-
-2. 환경변수 설정:
-   - 환경변수 설정 방법은 위 환경변수 설정 참고
-
-3. 프로젝트 빌드:
-
-```bash
+```powershell
+npx tsc --noEmit
+npm run lint
 npm run build
+npm run preview
 ```
 
-4. `build` 디렉토리의 내용을 호스팅 플랫폼에 배포
+운영 파일은 `build/`에 생성됩니다.
+`main`에 push하면 GitHub Actions가 검사·빌드 후 GitHub Pages에 배포합니다.
 
-## 📋 업데이트 내역
+## 주요 수정 위치
 
-### 2025.09.11 - v0.1.0
+- `src/const.ts`: 이름, 날짜, 장소, 연락처, 계좌, 음악, 공유 설정
+- `src/component/invitation/index.tsx`: 초대 문구
+- `src/component/location/index.tsx`: 교통·주차 안내
+- `src/images/index.ts`: 사진 목록
+- `src/component/cover/`: 메인 사진 표시
+- `src/component/gallery/`: 갤러리
+- `src/component/shareButton/`: 카카오 공유
+- `src/pages/AdminPage.tsx`: 관리자 화면
+- `src/env.ts`: 환경변수와 운영 모드
 
-- CRA에서 Vite로 마이그레이션
-- `yarn` 대신 `npm` 사용
-- `src/const.ts`의 상수가 적용되지 않던 부분 (ex. `index.html`, `manifest.json`) 개선
-- `STATIC_ONLY` 환경변수 설정을 통해 별도의 서버를 필요로 하는 기능을 비활성화 가능
-- [Hotfix] Github의 환경변수명에 `VITE_` 접두사가 붙지 않아 혼란이 있었던 문제 수정
-- [Hotfix] Naver Map API의 최신 업데이트 반영
+## 현재 사진
 
-### 2025.10.07 - v0.1.1
+원본은 iCloud Drive의 ‘이재훈 결혼사진’ 폴더에 보관합니다.
+사이트에는 최적화한 사본만 사용합니다.
 
-- TypeScript의 타입 에러 수정
-- 웨딩 날짜 포맷 수정 (분 단위가 존재하는 경우 분 단위도 표시하도록 수정)
-- `src/const.ts`에 사용법 주석 추가
-- [Hotfix] 일부 의존성 패키지의 버전 상향
-  - 본 프로젝트는 React Server Component를 사용하지 않아 React2Shell 취약점의 영향을 받지 않습니다. 다만, 커스터마이징 과정에서 해당 기능이 사용될 가능성을 사전에 차단하기 위해 관련 패키지를 업데이트합니다.
+- 메인: `KakaoTalk_20261029_184251509_25.jpg`
+  → `src/images/wedding/cover.webp`
+- 공유 썸네일: `KakaoTalk_20261029_184251509_15.jpg`
+  → `public/preview-wedding-20261029.jpg`
+- 갤러리: 중복을 제외한 26장, `src/images/wedding/`
 
-### 배경 음악
+갤러리 합계 약 2.16MB, 메인 약 43KB, 공유 썸네일 약 154KB입니다.
+원본 파일은 변경하지 않았습니다.
 
-- 사용곡: **01. Blossom Promenade** — 브금통장
-- Title : 예비신부가 만든 프로포즈, 웨딩, 모바일청첩장 무료브금 모음집
-- Music by [@브금통장](https://www.youtube.com/@브금통장)
-- link : https://www.youtube.com/watch?v=ugMDZxoE3oc
-- 제작자는 사용곡 번호 댓글과 출처·링크 표기를 조건으로 개인 모바일 청첩장 사용을 허용합니다.
-- 원본의 0:00–2:50 구간을 사용하고 마지막 2.2초에 페이드아웃을 적용했습니다.
+## 카카오 공유
+
+카카오 앱 ID: `1592136`
+사용자 정의 템플릿 ID: `138458`
+
+이미지·제목·버튼 및 하단 앱 이름의 출처 링크는
+https://jaihoon33.github.io/wedding-invitation/ 으로 연결하도록 설정했습니다.
+
+썸네일 설정은 `src/const.ts`의 `SHARE_IMAGE_FILE`을 사용합니다.
+새 사진을 확인할 때는 청첩장에서 새로 공유합니다.
+
+## 운영 문서
+
+- [FIREBASE_SETUP.md](FIREBASE_SETUP.md): Firebase 연결, 관리자 등록, 규칙, 보관 전환
+- [MIGRATION_ANALYSIS.md](MIGRATION_ANALYSIS.md): 원본 구조와 현재 변경 사항
+- [AGENTS.md](AGENTS.md): 개발 지침
+
+## 주소 유지
+
+청첩장 주소는 QR코드에 사용합니다.
+GitHub 계정명과 저장소 이름을 유지해야 기존 주소가 유지됩니다.
+
+## 라이선스
+
+원본 코드의 MIT License와 `LICENSE` 파일을 유지합니다.
+
+## 배경 음악
+
+- 사용곡: 01. Blossom Promenade — 브금통장
+- 영상 제목: 예비신부가 만든 프로포즈, 웨딩, 모바일청첩장 무료브금 모음집
+- Music by: https://www.youtube.com/@브금통장
+- 원본 링크: https://www.youtube.com/watch?v=ugMDZxoE3oc
+- 사용 구간: 0:00–2:50, 마지막 2.2초 페이드아웃
+
+제작자가 안내한 개인 모바일 청첩장 사용 조건에 따라
+사용곡 번호 댓글과 출처·링크를 기록합니다.
